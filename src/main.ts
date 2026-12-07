@@ -4777,7 +4777,7 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
           <label class="setting-row" for="modal-language-select">
             <span class="setting-label">${tHtml("界面语言")}</span>
             <select id="modal-language-select" class="modal-input setting-select">
-              <option value="zh-CN" lang="zh-CN" ${getLanguage() === "zh-CN" ? "selected" : ""}>简体中文</option>
+              <option value="zh-CN" lang="zh-CN" ${getLanguage() === "zh-CN" ? "selected" : ""}>Mandarin (Sederhana)</option>
               <option value="en" lang="en" ${getLanguage() === "en" ? "selected" : ""}>English</option>
               <option value="id" lang="id" ${getLanguage() === "id" ? "selected" : ""}>Bahasa Indonesia</option>
             </select>
