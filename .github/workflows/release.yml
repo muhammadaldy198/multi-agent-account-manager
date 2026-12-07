@@ -148,7 +148,7 @@ jobs:
           if [ "$ok" -ne 1 ]; then
             exit 1
           fi
-          cp src-tauri/gen/android/app/build/outputs/apk/universal/debug/*.apk "$RUNNER_TEMP/account-manager-debug.apk"
+          cp src-tauri/gen/android/app/build/outputs/apk/universal/debug/*.apk "$RUNNER_TEMP/kampung-agent-debug.apk"
       - name: Build release APK
         if: env.APK_VARIANT == 'release'
         run: |
@@ -180,14 +180,14 @@ jobs:
           "$ANDROID_HOME/build-tools/$BUILD_TOOLS/apksigner" sign \
             --ks "$keystore" --ks-key-alias "$ANDROID_KEY_ALIAS" \
             --ks-pass env:ANDROID_KEYSTORE_PASSWORD --key-pass env:ANDROID_KEY_PASSWORD \
-            --out "$RUNNER_TEMP/account-manager-release.apk" \
+            --out "$RUNNER_TEMP/kampung-agent-release.apk" \
             src-tauri/gen/android/app/build/outputs/apk/universal/release/*-unsigned.apk
       - name: Verify APK signature
-        run: '"$ANDROID_HOME/build-tools/$BUILD_TOOLS/apksigner" verify "$RUNNER_TEMP"/account-manager-*.apk'
+        run: '"$ANDROID_HOME/build-tools/$BUILD_TOOLS/apksigner" verify "$RUNNER_TEMP"/kampung-agent-*.apk'
       - uses: actions/upload-artifact@v7
         with:
-          name: android-${{ env.APK_VARIANT == 'debug' && 'arm64-debug' || 'universal-release' }}
-          path: ${{ runner.temp }}/account-manager-*.apk
+          name: kampung-agent-${{ env.APK_VARIANT == 'debug' && 'arm64-debug' || 'universal-release' }}
+          path: ${{ runner.temp }}/kampung-agent-*.apk
           if-no-files-found: error
 
   ios:
@@ -272,7 +272,7 @@ jobs:
           cp "$mac_tar" "$pub_dir/account-manager-macos-universal.app.tar.gz"
           cp "$mac_dmg" "$pub_dir/account-manager-macos-universal.dmg"
           cp "$win_exe" "$pub_dir/account-manager-windows-x64-setup.exe"
-          cp "$android_apk" "$pub_dir/account-manager-android-universal-release.apk"
+          cp "$android_apk" "$pub_dir/kampung-agent-android-universal-release.apk"
           cp "$ios_ipa" "$pub_dir/account-manager-ios-unsigned.ipa"
 
           cfg_version=$(jq -r '.version' src-tauri/tauri.conf.json)
@@ -288,8 +288,8 @@ jobs:
           mac_size=$(stat -c%s "$pub_dir/account-manager-macos-universal.app.tar.gz")
           win_sha=$(sha256sum "$pub_dir/account-manager-windows-x64-setup.exe" | awk '{print $1}')
           win_size=$(stat -c%s "$pub_dir/account-manager-windows-x64-setup.exe")
-          apk_sha=$(sha256sum "$pub_dir/account-manager-android-universal-release.apk" | awk '{print $1}')
-          apk_size=$(stat -c%s "$pub_dir/account-manager-android-universal-release.apk")
+          apk_sha=$(sha256sum "$pub_dir/kampung-agent-android-universal-release.apk" | awk '{print $1}')
+          apk_size=$(stat -c%s "$pub_dir/kampung-agent-android-universal-release.apk")
           ipa_sha=$(sha256sum "$pub_dir/account-manager-ios-unsigned.ipa" | awk '{print $1}')
           ipa_size=$(stat -c%s "$pub_dir/account-manager-ios-unsigned.ipa")
 
@@ -314,7 +314,7 @@ jobs:
             --arg win_url "${base_url}/account-manager-windows-x64-setup.exe" \
             --arg win_sha "$win_sha" \
             --argjson win_size "$win_size" \
-            --arg apk_url "${base_url}/account-manager-android-universal-release.apk" \
+            --arg apk_url "${base_url}/kampung-agent-android-universal-release.apk" \
             --arg apk_sha "$apk_sha" \
             --argjson apk_size "$apk_size" \
             --arg ipa_url "${base_url}/account-manager-ios-unsigned.ipa" \
@@ -341,7 +341,7 @@ jobs:
                 android: {
                   url: $apk_url,
                   sha256: $apk_sha,
-                  filename: "account-manager-android-universal-release.apk",
+                  filename: "kampung-agent-android-universal-release.apk",
                   size: $apk_size
                 },
                 ios: {
@@ -364,7 +364,7 @@ jobs:
             "$pub_dir/account-manager-macos-universal.app.tar.gz"
             "$pub_dir/account-manager-macos-universal.dmg"
             "$pub_dir/account-manager-windows-x64-setup.exe"
-            "$pub_dir/account-manager-android-universal-release.apk"
+            "$pub_dir/kampung-agent-android-universal-release.apk"
             "$pub_dir/account-manager-ios-unsigned.ipa"
             "$pub_dir/latest.json"
           )
