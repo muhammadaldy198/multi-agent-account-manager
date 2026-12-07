@@ -4375,7 +4375,6 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
     const qqQrSrc = info?.qrDataUrl || "/community-qr.jpg";
     const wechatQrSrc = info?.wechatQrDataUrl || "/community-wechat-qr.jpg";
     const groupNumber = info?.wechatId || "1134249277";
-    const telegramUrl = info?.telegramUrl || "https://t.me/+MvesIGdQFGxiODk9";
     const qrBody = modal.loading
       ? `<div class="community-qr-placeholder"><div class="community-spinner"></div><span>${tHtml("正在获取最新交流群二维码…")}</span></div>`
       : `
@@ -4397,15 +4396,10 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
           <div class="modal-title">${escapeHtml(t(info?.title || "加入「叠号」AI交流群"))}</div>
           <div class="modal-desc">${escapeHtml(t(info?.subtitle || "问题反馈 · 许愿新 AI 平台适配 · 交流多账号玩法"))}</div>
           <div class="community-qr-stage">${qrBody}</div>
-          <div class="community-tip-box">${escapeHtml(t(info?.groupTip || "可扫码加入 QQ 群（群号 1134249277）或微信群，也可直接加入 Telegram 群组。"))}</div>
+          <div class="community-tip-box">${escapeHtml(t(info?.groupTip || "可扫码加入 QQ 群（群号 1134249277）或微信群。"))}</div>
           <div class="community-wechat-row">
             <span>${tHtml("QQ 群号：")}<code>${escapeHtml(groupNumber)}</code></span>
             <button id="community-copy-wechat-btn" class="btn mini-test-btn" data-copy-wechat="${escapeHtml(groupNumber)}" type="button">${tHtml("复制群号")}</button>
-          </div>
-          <div class="community-wechat-row">
-            <span>${tHtml("Telegram 群组：")}</span>
-            <button id="community-open-telegram-btn" class="btn mini-test-btn" data-telegram-url="${escapeHtml(telegramUrl)}" type="button">${tHtml("打开 Telegram 群")}</button>
-            <button id="community-copy-telegram-btn" class="btn mini-test-btn" data-copy-telegram="${escapeHtml(telegramUrl)}" type="button">${tHtml("复制链接")}</button>
           </div>
           ${info?.updatedAt ? `<div class="modal-hint">${tHtml("更新时间：{0}", escapeHtml(info.updatedAt))}</div>` : ""}
           <div class="modal-footer">
@@ -7011,7 +7005,7 @@ function renderMobileMeTab(state: ManagerSnapshot): string {
             <span class="me-cell-icon">${ICON_COMMUNITY}</span>
             <span class="me-cell-main">
               <span class="me-cell-label">${tHtml("AI 交流群")}</span>
-              <span class="me-cell-sub">${tHtml("QQ 群 1134249277 · 微信群 · Telegram 群")}</span>
+              <span class="me-cell-sub">${tHtml("QQ 群 1134249277 · 微信群")}</span>
             </span>
             <span class="me-cell-arrow">›</span>
           </button>
@@ -9879,18 +9873,6 @@ function bindEvents(state: ManagerSnapshot, provider: ProviderInfo): void {
     const btn = ev.currentTarget as HTMLButtonElement;
     const wechatId = btn.dataset.copyWechat ?? "";
     void copyTextWithFlash(wechatId, btn, t("已复制群号"));
-  });
-
-  document.querySelector("#community-copy-telegram-btn")?.addEventListener("click", (ev) => {
-    const btn = ev.currentTarget as HTMLButtonElement;
-    const telegramUrl = btn.dataset.copyTelegram ?? "";
-    void copyTextWithFlash(telegramUrl, btn, t("已复制链接"));
-  });
-
-  document.querySelector("#community-open-telegram-btn")?.addEventListener("click", async (ev) => {
-    const url = (ev.currentTarget as HTMLButtonElement).dataset.telegramUrl;
-    if (!url) return;
-    await invoke("open_external_url", { url }).catch(() => {});
   });
 
   document.querySelector("#community-open-github-btn")?.addEventListener("click", async (ev) => {

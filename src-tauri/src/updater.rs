@@ -937,7 +937,6 @@ const COMMUNITY_QR_JSON_URL: &str =
   "https://raw.githubusercontent.com/muhammadaldy198/multi-agent-account-manager/main/community.json";
 const COMMUNITY_DISCUSSIONS_URL: &str =
   "https://github.com/muhammadaldy198/multi-agent-account-manager/discussions";
-const COMMUNITY_TELEGRAM_URL: &str = "https://t.me/+MvesIGdQFGxiODk9";
 const MAX_QR_IMAGE_BYTES: usize = 2 * 1024 * 1024;
 static COMMUNITY_QR_CACHE: tokio::sync::OnceCell<
   tokio::sync::Mutex<Option<(std::time::Instant, CommunityQrInfo)>>,
@@ -951,7 +950,6 @@ pub struct CommunityQrInfo {
   pub qr_data_url: Option<String>,
   pub wechat_qr_data_url: Option<String>,
   pub wechat_id: String,
-  pub telegram_url: String,
   pub group_tip: String,
   pub github_url: String,
   pub updated_at: Option<String>,
@@ -966,7 +964,6 @@ struct RemoteCommunityConfig {
   qr_url: Option<String>,
   wechat_qr_url: Option<String>,
   wechat_id: Option<String>,
-  telegram_url: Option<String>,
   group_tip: Option<String>,
   github_url: Option<String>,
   updated_at: Option<String>,
@@ -979,8 +976,7 @@ fn fallback_community_qr() -> CommunityQrInfo {
     qr_data_url: None,
     wechat_qr_data_url: None,
     wechat_id: "1134249277".to_string(),
-    telegram_url: COMMUNITY_TELEGRAM_URL.to_string(),
-    group_tip: "可扫码加入 QQ 群（群号 1134249277）或微信群，也可直接加入 Telegram 群组。".to_string(),
+    group_tip: "可扫码加入 QQ 群（群号 1134249277）或微信群。".to_string(),
     github_url: COMMUNITY_DISCUSSIONS_URL.to_string(),
     updated_at: None,
     source: "fallback".to_string(),
@@ -1077,13 +1073,6 @@ async fn load_remote_community_qr() -> Result<CommunityQrInfo, String> {
   }
   if let Some(v) = cfg.wechat_id.map(|s| s.trim().to_string()).filter(|s| !s.is_empty()) {
     info.wechat_id = v;
-  }
-  if let Some(v) = cfg
-    .telegram_url
-    .map(|s| s.trim().to_string())
-    .filter(|s| Url::parse(s).is_ok_and(|u| u.scheme() == "https"))
-  {
-    info.telegram_url = v;
   }
   if let Some(v) = cfg.group_tip.map(|s| s.trim().to_string()).filter(|s| !s.is_empty()) {
     info.group_tip = v;
