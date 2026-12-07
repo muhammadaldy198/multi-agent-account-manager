@@ -268,7 +268,7 @@ Di desktop, klik **"Pengaturan"** di pojok kiri bawah (di seluler, buka **"Saya 
 
 ## Unduh & Pemasangan
 
-Buka [GitHub Releases](https://github.com/ldjx7/multi-agent-account-manager/releases) untuk mengunduh paket pemasangan sesuai platform Anda:
+Buka [GitHub Releases](https://github.com/muhammadaldy198/multi-agent-account-manager/releases) untuk mengunduh paket pemasangan sesuai platform Anda:
 
 | Platform | Berkas Unduhan | Arsitektur / Persyaratan Sistem |
 | --- | --- | --- |
