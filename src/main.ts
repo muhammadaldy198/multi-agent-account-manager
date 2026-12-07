@@ -77,13 +77,13 @@ type AccountDraft = {
 };
 
 const TIMEZONE_PRESETS: Array<{ label: string; value: string }> = [
-  { label: "跟随系统", value: "" },
-  { label: "纽约", value: "America/New_York" },
-  { label: "洛杉矶", value: "America/Los_Angeles" },
-  { label: "伦敦", value: "Europe/London" },
-  { label: "东京", value: "Asia/Tokyo" },
-  { label: "新加坡", value: "Asia/Singapore" },
-  { label: "上海", value: "Asia/Shanghai" },
+  { label: "Ikuti sistem", value: "" },
+  { label: "New York", value: "America/New_York" },
+  { label: "Los Angeles", value: "America/Los_Angeles" },
+  { label: "London", value: "Europe/London" },
+  { label: "Tokyo", value: "Asia/Tokyo" },
+  { label: "Singapura", value: "Asia/Singapore" },
+  { label: "Shanghai", value: "Asia/Shanghai" },
   { label: "UTC", value: "UTC" },
 ];
 
@@ -640,19 +640,19 @@ const PROVIDER_LOGOS: Record<string, ProviderLogoSpec> = {
 
 const GROUP_SKILL_PRESETS: Array<Omit<GroupSharedSkill, "id" | "enabled">> = [
   {
-    name: "极致简洁中文",
-    description: "约束各成员直接给结论和关键点，禁止寒暄和铺垫。",
-    content: "统一使用简体中文回复；直接给结论、关键依据和可执行方案，禁止客套和冗余铺垫。",
+    name: "Sangat Ringkas",
+    description: "Paksa tiap anggota langsung ke kesimpulan dan poin kunci, tanpa basa-basi dan pembuka.",
+    content: "Balas selalu dalam Bahasa Indonesia; langsung beri kesimpulan, alasan kunci, dan langkah yang bisa dieksekusi, tanpa basa-basi dan penjelasan berlebih.",
   },
   {
-    name: "架构与风险评审",
-    description: "从稳定性、边界情况、安全性和性能四个维度输出意见。",
-    content: "分析技术方案时优先检查边界情况、并发竞争、权限安全与资源占用，明确指出取舍与潜在风险。",
+    name: "Review Arsitektur & Risiko",
+    description: "Beri pendapat dari empat sisi: stabilitas, kasus batas, keamanan, dan performa.",
+    content: "Saat menganalisis solusi teknis, utamakan pemeriksaan kasus batas, race condition, keamanan izin, dan pemakaian resource, lalu jelaskan trade-off-nya dengan jelas.",
   },
   {
-    name: "交叉事实核查",
-    description: "要求先指出前序发言或前提中的漏洞，再补充新结论。",
-    content: "若共享上下文或前序成员发言存在矛盾、假设漏洞或遗漏，请先指出修正，再给出补充判断。",
+    name: "Cek Fakta Silang",
+    description: "Minta anggota menunjukkan dulu celah di pernyataan atau asumsi sebelumnya, baru menambah kesimpulan baru.",
+    content: "Jika konteks bersama atau pernyataan anggota sebelumnya mengandung kontradiksi, asumsi yang bolong, atau hal yang terlewat, tunjukkan dulu perbaikannya, baru beri penilaian tambahan.",
   },
 ];
 
@@ -684,7 +684,7 @@ const EXTERNAL_AGENT_PRESETS: Array<{
     args: "",
   },
   {
-    label: "Ollama 本地",
+    label: "Ollama Lokal",
     kind: "openai_api",
     name: "Ollama-Qwen",
     baseUrl: "http://127.0.0.1:11434/v1",
@@ -1044,10 +1044,10 @@ const DESKTOP_LIST_MAX_W = 400;
 const DESKTOP_LIST_COLLAPSE_THRESHOLD = 130;
 
 const REPLY_SOUND_PRESETS = [
-  { id: "crystal", label: "清脆琉璃", src: "/sounds/crystal.mp3" },
-  { id: "pop", label: "轻快气泡", src: "/sounds/pop.mp3" },
-  { id: "marimba", label: "温暖木琴", src: "/sounds/marimba.mp3" },
-  { id: "piano", label: "柔和钢琴", src: "/sounds/piano.mp3" },
+  { id: "crystal", label: "Kristal Jernih", src: "/sounds/crystal.mp3" },
+  { id: "pop", label: "Gelembung Ceria", src: "/sounds/pop.mp3" },
+  { id: "marimba", label: "Marimba Hangat", src: "/sounds/marimba.mp3" },
+  { id: "piano", label: "Piano Lembut", src: "/sounds/piano.mp3" },
 ] as const;
 
 function resolveReplySoundPreset(id?: string | null) {
@@ -2044,7 +2044,7 @@ async function openCommunityModal(force = false): Promise<void> {
 }
 
 function renderAppLogoSvg(className: string): string {
-  return `<svg class="${className}" viewBox="0 0 512 512" aria-label="叠号" role="img"><rect x="20" y="20" width="472" height="472" rx="112" fill="#1556E8"/><rect x="127" y="130" width="302" height="210" rx="36" fill="#65DED0"/><rect x="83" y="172" width="302" height="210" rx="36" fill="#F7FAFF"/><circle cx="234" cy="247" r="33" fill="#1556E8"/><path d="M 167 333 C 167 308 190 290 220 290 H 248 C 278 290 301 308 301 333 Q 301 342 292 342 H 176 Q 167 342 167 333 Z" fill="#1556E8"/></svg>`;
+  return `<svg class="${className}" viewBox="0 0 512 512" aria-label="Diehao" role="img"><rect x="20" y="20" width="472" height="472" rx="112" fill="#1556E8"/><rect x="127" y="130" width="302" height="210" rx="36" fill="#65DED0"/><rect x="83" y="172" width="302" height="210" rx="36" fill="#F7FAFF"/><circle cx="234" cy="247" r="33" fill="#1556E8"/><path d="M 167 333 C 167 308 190 290 220 290 H 248 C 278 290 301 308 301 333 Q 301 342 292 342 H 176 Q 167 342 167 333 Z" fill="#1556E8"/></svg>`;
 }
 
 function renderDesktopLeftRail(state: ManagerSnapshot): string {
@@ -10577,7 +10577,7 @@ function bindEvents(state: ManagerSnapshot, provider: ProviderInfo): void {
           {
             label: t("全体成员"),
             sub: t("向全部有效成员转发"),
-            insert: getLanguage() === "en" ? "all" : "全体成员",
+            insert: getLanguage() === "id" ? "Semua anggota" : getLanguage() === "en" ? "all" : "全体成员",
           },
           ...groupByMemberCategory(
             state,
