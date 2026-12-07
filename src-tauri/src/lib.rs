@@ -710,16 +710,19 @@ async fn set_app_language(
   if webview.label() != "manager" {
     return Err("Only the account manager can change the app language".to_string());
   }
-  let english = match language.as_str() {
+  let isEnglish = match language.as_str() {
     "en" => true,
     "zh-CN" => false,
+    "id" => false,
     _ => return Err("Unsupported app language".to_string()),
   };
 
   #[cfg(desktop)]
   {
-    let (toggle, quit, tooltip) = if english {
+    let (toggle, quit, tooltip) = if isEnglish {
       ("Show / Hide Window", "Quit 叠号", "叠号 · AI Account Manager")
+    } else if language == "id" {
+      ("Tampilkan / Sembunyikan Jendela", "Keluar 叠号", "叠号 · AI Asisten Multi-Akun")
     } else {
       ("显示 / 隐藏窗口", "退出叠号", "叠号 · AI 助手账号切换器")
     };
@@ -732,7 +735,7 @@ async fn set_app_language(
   }
 
   #[cfg(mobile)]
-  platform::mobile::set_ui_language(&app, english).await?;
+  platform::mobile::set_ui_language(&app, isEnglish).await?;
 
   Ok(())
 }
