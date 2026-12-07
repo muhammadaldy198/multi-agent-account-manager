@@ -127,7 +127,7 @@ jobs:
           echo "NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
       - uses: dtolnay/rust-toolchain@stable
         with:
-          targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
+          targets: aarch64-linux-android
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: ./src-tauri -> target
@@ -138,7 +138,7 @@ jobs:
         run: |
           ok=0
           for attempt in 1 2 3; do
-            if npm run tauri -- android build --debug --apk --ci; then
+            if npm run tauri -- android build --debug --apk --target aarch64-linux-android --ci; then
               ok=1
               break
             fi
@@ -148,7 +148,7 @@ jobs:
           if [ "$ok" -ne 1 ]; then
             exit 1
           fi
-          cp src-tauri/gen/android/app/build/outputs/apk/universal/debug/*.apk "$RUNNER_TEMP/account-manager-debug.apk"
+          cp src-tauri/gen/android/app/build/outputs/apk/aarch64/debug/*.apk "$RUNNER_TEMP/account-manager-debug.apk"
       - name: Build release APK
         if: env.APK_VARIANT == 'release'
         run: |
@@ -186,7 +186,7 @@ jobs:
         run: '"$ANDROID_HOME/build-tools/$BUILD_TOOLS/apksigner" verify "$RUNNER_TEMP"/account-manager-*.apk'
       - uses: actions/upload-artifact@v7
         with:
-          name: android-universal-${{ env.APK_VARIANT }}
+          name: android-${{ env.APK_VARIANT == 'debug' && 'arm64-debug' || 'universal-release' }}
           path: ${{ runner.temp }}/account-manager-*.apk
           if-no-files-found: error
 
