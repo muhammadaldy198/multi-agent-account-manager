@@ -735,7 +735,7 @@ async fn set_app_language(
   }
 
   #[cfg(mobile)]
-  platform::mobile::set_ui_language(&app, isEnglish).await?;
+  platform::mobile::set_ui_language(&app, &language).await?;
 
   Ok(())
 }

@@ -14,7 +14,8 @@ function localizeProviderShortName(prov: Pick<ProviderInfo, "shortName"> | null 
 
 function localizeAccountAlias(alias: string | null | undefined): string {
   const clean = (alias ?? "").trim();
-  return clean === "已登录账号" ? t("已登录账号") : (alias ?? "");
+  if (clean === "已登录账号" || clean === "待登录账号") return t(clean);
+  return alias ?? "";
 }
 import "./styles.css";
 import type {
